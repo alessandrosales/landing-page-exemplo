@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoGestão — Gestão inteligente para o seu negócio</title>
+  <meta name="description" content="NexoGestão é um SaaS fictício de gestão empresarial. Landing page de exemplo publicada via GitHub Pages." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #111936;
+      --card: #151e3f;
+      --text: #eef2ff;
+      --muted: #9aa5c9;
+      --primary: #6366f1;
+      --primary-2: #8b5cf6;
+      --accent: #22d3ee;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(99, 102, 241, 0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+
+    .nav-links a { color: var(--muted); font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 96px 0 80px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(600px 300px at 20% 10%, rgba(99, 102, 241, 0.25), transparent 60%),
+        radial-gradient(600px 300px at 80% 20%, rgba(34, 211, 238, 0.18), transparent 60%);
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* Benefícios */
+    .features {
+      padding: 72px 0;
+      background: var(--bg-soft);
+      border-radius: 32px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 48px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: rgba(99, 102, 241, 0.5); }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Preços */
+    .pricing { padding: 80px 0; }
+
+    .price-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border: 1px solid var(--primary);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .price-card.featured::before {
+      content: "Mais popular";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price-card h3 { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
+    .price { font-size: 2.6rem; font-weight: 800; margin: 12px 0 4px; }
+    .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .price-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .price-card ul { list-style: none; margin-bottom: 24px; flex: 1; }
+    .price-card li { padding: 8px 0; color: var(--text); font-size: 0.95rem; }
+    .price-card li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* CTA final */
+    .final-cta {
+      text-align: center;
+      padding: 72px 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(34, 211, 238, 0.1));
+      border-radius: 32px;
+      margin-bottom: 56px;
+    }
+
+    .final-cta h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 12px; }
+    .final-cta p { color: var(--muted); margin-bottom: 28px; }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 56px; }
+      .features, .final-cta { border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">NexoGestão</div>
+      <div class="nav-links">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#precos">Planos</a>
+        <a href="#" class="btn btn-ghost" id="nav-cta">Começar agora</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">✨ Novo: relatórios em tempo real</span>
+      <h1>Gestão inteligente para o <span class="grad">crescimento do seu negócio</span></h1>
+      <p>O NexoGestão centraliza finanças, equipe e vendas em uma única plataforma, com automações que economizam horas do seu dia.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="cta-primary">Começar grátis</button>
+        <button class="btn btn-ghost" id="cta-demo">Ver demonstração</button>
+      </div>
+    </header>
+
+    <section class="features" id="beneficios">
+      <h2 class="section-title">Tudo que sua empresa precisa, em um só lugar</h2>
+      <p class="section-sub">Ferramentas simples e poderosas para quem quer crescer sem complicação.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Painel em tempo real</h3>
+          <p>Acompanhe indicadores de vendas, despesas e metas com gráficos atualizados automaticamente.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3>Automações inteligentes</h3>
+          <p>Automatize cobranças, lembretes e relatórios recorrentes sem escrever uma linha de código.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Segurança de verdade</h3>
+          <p>Seus dados protegidos com criptografia de ponta a ponta e backups automáticos diários.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="precos">
+      <h2 class="section-title">Planos que cabem no seu bolso</h2>
+      <p class="section-sub">Comece grátis e evolua quando sua empresa crescer. Sem fidelidade, cancele quando quiser.</p>
+      <div class="price-cards">
+        <div class="price-card">
+          <h3>Iniciante</h3>
+          <div class="price">R$ 0 <span>/mês</span></div>
+          <p class="price-desc">Para começar e explorar.</p>
+          <ul>
+            <li>Até 10 clientes</li>
+            <li>1 usuário</li>
+            <li>Relatórios básicos</li>
+            <li>Suporte por e-mail</li>
+          </ul>
+          <button class="btn btn-ghost">Começar grátis</button>
+        </div>
+        <div class="price-card featured">
+          <h3>Profissional</h3>
+          <div class="price">R$ 49 <span>/mês</span></div>
+          <p class="price-desc">Para quem quer escalar.</p>
+          <ul>
+            <li>Clientes ilimitados</li>
+            <li>Até 10 usuários</li>
+            <li>Automações ilimitadas</li>
+            <li>Relatórios avançados</li>
+            <li>Suporte prioritário</li>
+          </ul>
+          <button class="btn btn-primary">Assinar agora</button>
+        </div>
+        <div class="price-card">
+          <h3>Empresarial</h3>
+          <div class="price">R$ 129 <span>/mês</span></div>
+          <p class="price-desc">Para times grandes e necessidades especiais.</p>
+          <ul>
+            <li>Tudo do Profissional</li>
+            <li>Usuários ilimitados</li>
+            <li>API e integrações</li>
+            <li>Gerente de conta dedicado</li>
+          </ul>
+          <button class="btn btn-ghost">Falar com vendas</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <h2>Pronto para simplificar sua gestão?</h2>
+      <p>Junte-se a mais de 2.000 empresas que já usam o NexoGestão todos os dias.</p>
+      <button class="btn btn-primary" id="cta-final">Criar conta gratuita</button>
+    </section>
+
+    <footer>
+      <p>© 2026 NexoGestão — Landing page de exemplo criada para fins de demonstração.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Mensagem de boas-vindas no console
+    console.log("👋 Bem-vindo à landing page de exemplo do NexoGestão!");
+
+    // Feedback visual nos botões de CTA
+    const buttons = document.querySelectorAll(".btn-primary, #nav-cta, #cta-demo");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const original = btn.textContent;
+        btn.textContent = "✅ Ótimo!";
+        setTimeout(() => (btn.textContent = original), 1500);
+      });
+    });
+
+    // Rolagem suave para âncoras
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>
